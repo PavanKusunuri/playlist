@@ -1,0 +1,495 @@
+dialog {
+  color: var(--text);
+}
+
+.palette,
+.sheet,
+.help {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(36px) saturate(1.6);
+  opacity: 0;
+  transition:
+    opacity 0.22s var(--ease),
+    translate 0.32s var(--ease),
+    overlay 0.26s allow-discrete,
+    display 0.26s allow-discrete;
+}
+
+.palette[open],
+.sheet[open],
+.help[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+dialog::backdrop {
+  background: oklch(0.08 0.02 var(--h) / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* ---------- Command palette ---------- */
+
+.palette {
+  top: 12vh;
+  width: min(640px, calc(100% - 24px));
+  max-height: min(560px, 76dvh);
+  margin: 0 auto;
+  border-radius: var(--radius-l);
+  translate: 0 -12px;
+}
+
+.palette[open] {
+  display: flex;
+}
+
+@starting-style {
+  .palette[open] {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+
+  .help[open] {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  .sheet[open] {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+
+.palette-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.palette-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.palette-input input {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1.0625rem;
+  outline: none;
+}
+
+.palette-input:focus-within {
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.palette-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.palette-chips button,
+.palette-chips b {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-2);
+  font: 500 0.75rem var(--font-mono);
+}
+
+.palette-chips button:hover {
+  background: var(--fill-strong);
+}
+
+.palette-chips b {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.palette-chips b.is-text {
+  border-color: var(--line);
+  background: none;
+  color: var(--text);
+}
+
+.palette-list {
+  overflow-y: auto;
+  padding: 0 8px 10px;
+}
+
+.palette-list h3 {
+  padding: 12px 10px 6px;
+  color: var(--text-3);
+  font: 500 0.6875rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+
+.result > svg {
+  opacity: 0;
+}
+
+.result.is-selected {
+  background: var(--fill-strong);
+}
+
+.result.is-selected > svg {
+  opacity: 1;
+}
+
+.result-art {
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-s);
+  background: var(--fill);
+}
+
+.result small {
+  display: block;
+  overflow: hidden;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-empty {
+  padding: 28px 12px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+/* ---------- Artist sheet ---------- */
+
+.sheet {
+  inset: 10px 10px 10px auto;
+  width: min(520px, calc(100% - 20px));
+  height: calc(100dvh - 20px);
+  max-height: none;
+  margin: 0;
+  border-radius: var(--radius-l);
+  translate: 40px 0;
+}
+
+.sheet[open] {
+  display: flex;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.sheet-body header,
+.sheet-body footer,
+.help header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+}
+
+.sheet-body header {
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet-body footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+}
+
+.sheet-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.sheet-scroll h3 {
+  margin: 28px 0 12px;
+  font-size: 1.15rem;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-m);
+}
+
+.preview .portrait {
+  flex: none;
+  width: 76px;
+  height: 76px;
+}
+
+.preview div {
+  display: grid;
+  min-width: 0;
+}
+
+.preview strong {
+  overflow: hidden;
+  font: 700 1.5rem/1.2 var(--font-display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview span {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.fields .wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  color: var(--text-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--fill);
+}
+
+.field input:focus-visible {
+  outline-offset: 0;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.75rem;
+}
+
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: end;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch span {
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 13px 50%, var(--text) 0 9px, transparent 9.5px), var(--fill-strong);
+}
+
+.switch input:checked + span {
+  background: radial-gradient(circle at 31px 50%, var(--on-accent) 0 9px, transparent 9.5px), var(--accent);
+}
+
+.switch input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.album-fields {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 40px;
+  align-items: start;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+
+.album-fields-art {
+  overflow: hidden;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-s);
+}
+
+@media (max-width: 520px) {
+  .album-fields {
+    grid-template-columns: 1fr auto;
+  }
+
+  .album-fields .fields {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Shortcuts ---------- */
+
+.help {
+  width: min(460px, calc(100% - 24px));
+  border-radius: var(--radius-l);
+  translate: 0 12px;
+}
+
+.help dl {
+  padding: 0 18px 18px;
+}
+
+.help dl div {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.help dt {
+  display: flex;
+  gap: 4px;
+}
+
+.help dd {
+  color: var(--text-2);
+}
+
+/* ---------- Toasts ---------- */
+
+.toasts {
+  position: fixed;
+  z-index: 50;
+  top: calc(16px + env(safe-area-inset-top));
+  right: 16px;
+  left: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow: hidden;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 6px 10px 6px 20px;
+  border-radius: 999px;
+  background: var(--text);
+  box-shadow: var(--shadow);
+  color: var(--bg);
+  font-weight: 600;
+  pointer-events: auto;
+  animation: toast-in 0.45s var(--spring);
+}
+
+.toast span {
+  padding-right: 10px;
+}
+
+.toast button {
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.toast i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: drain var(--duration) linear forwards;
+}
+
+.toast.is-paused i {
+  animation-play-state: paused;
+}
+
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 -16px;
+    scale: 0.94;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .palette,
+  .sheet,
+  .help,
+  .dock,
+  .tabbar {
+    background: var(--bg-raised) !important;
+    backdrop-filter: none !important;
+  }
+}

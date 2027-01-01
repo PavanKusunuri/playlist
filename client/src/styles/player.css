@@ -1,0 +1,518 @@
+.dock {
+  position: fixed;
+  z-index: 30;
+  right: 16px;
+  bottom: 14px;
+  left: calc(var(--rail) + 16px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--glass);
+  box-shadow: var(--shadow), inset 0 1px oklch(1 0 0 / 0.1);
+  backdrop-filter: blur(28px) saturate(1.7);
+  animation: dock-in 0.6s var(--spring);
+}
+
+@keyframes dock-in {
+  from {
+    translate: 0 140%;
+  }
+}
+
+.dock-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dock-open {
+  flex: none;
+  border-radius: 16px;
+}
+
+.dock-art {
+  display: block;
+  overflow: hidden;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+}
+
+.dock-text {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+}
+
+.dock-title,
+.dock-text a {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dock-title,
+.dock-text a {
+  line-height: 24px;
+}
+
+.dock-title {
+  font-weight: 650;
+}
+
+.dock-text a {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.dock-centre {
+  display: grid;
+  gap: 2px;
+}
+
+.dock-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.transport .primary {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.transport .primary:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.transport.is-large {
+  gap: 14px;
+}
+
+.transport.is-large .icon-btn {
+  width: 52px;
+  height: 52px;
+}
+
+.transport.is-large .primary {
+  width: 72px;
+  height: 72px;
+}
+
+.repeat {
+  position: relative;
+  display: inline-flex;
+}
+
+.repeat b {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: var(--accent);
+  font: 700 0.625rem var(--font-mono);
+}
+
+.scrubber {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.scrub-time {
+  flex: none;
+  min-width: 4ch;
+  color: var(--text-3);
+  font: 400 0.6875rem var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.scrub-wave {
+  position: relative;
+  flex: 1;
+  height: 26px;
+  min-width: 0;
+}
+
+.wave {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wave i {
+  width: max(1px, 0.75%);
+  border-radius: 2px;
+  background: var(--fill-strong);
+}
+
+.wave-on {
+  clip-path: inset(0 calc(100% - var(--played)) 0 0);
+}
+
+.wave-on i {
+  background: var(--accent);
+}
+
+.scrub-wave input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.scrub-wave:has(input:focus-visible) {
+  border-radius: 6px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.volume input {
+  width: 96px;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.volume input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--text-2) var(--value), var(--fill-strong) var(--value));
+}
+
+.volume input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--text);
+  appearance: none;
+}
+
+.volume input::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--fill-strong);
+}
+
+.volume input::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--text-2);
+}
+
+.volume input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+@media (max-width: 1180px) {
+  .dock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  }
+
+  .dock .volume {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .dock {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dock-end,
+  .dock .scrub-time,
+  .dock .transport .secondary,
+  .dock .transport .skip-back {
+    display: none;
+  }
+
+  /* The waveform becomes a hairline of progress along the bottom edge. */
+  .dock .scrubber {
+    position: absolute;
+    right: 24px;
+    bottom: 0;
+    left: 24px;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  .dock .scrub-wave {
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent) var(--played), var(--fill-strong) var(--played));
+  }
+
+  .dock .wave,
+  .dock .scrub-wave input {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .dock {
+    right: 8px;
+    bottom: calc(var(--tabbar) + 8px);
+    left: 8px;
+    gap: 4px;
+    padding: 8px 8px 9px;
+    border-radius: 22px;
+    touch-action: pan-y;
+  }
+
+  .dock-art {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .dock .like {
+    display: none;
+  }
+}
+
+/* ---------- Now Playing ---------- */
+
+.now {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background:
+    radial-gradient(70% 70% at 25% 25%, var(--glow), transparent 70%),
+    var(--bg);
+  color: var(--text);
+}
+
+.now-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  height: 100%;
+}
+
+.now-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 14px;
+  overflow-y: auto;
+  padding: 16px clamp(20px, 4vw, 56px) 28px;
+}
+
+.now-stage > * {
+  width: min(100%, 520px);
+  flex: none;
+}
+
+.now-stage header {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  text-align: center;
+}
+
+.now-stage header p {
+  display: grid;
+  font-weight: 600;
+}
+
+.now-stage header small {
+  color: var(--text-3);
+  font: 500 0.6875rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.now-art {
+  position: relative;
+  width: min(100%, 460px, 50dvh);
+  aspect-ratio: 1;
+}
+
+.visualizer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+}
+
+.now-cover {
+  position: absolute;
+  overflow: hidden;
+  inset: 13%;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+}
+
+.now-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.now-meta > div {
+  min-width: 0;
+}
+
+.now-meta h1 {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+}
+
+.now-meta a {
+  color: var(--text-2);
+  font-size: 1.0625rem;
+}
+
+.now-stage .volume {
+  justify-content: center;
+}
+
+.queue {
+  overflow-y: auto;
+  padding: 24px 20px;
+  border-left: 1px solid var(--line);
+  background: var(--fill);
+}
+
+.queue h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 14px;
+}
+
+.queue h2 small {
+  color: var(--text-3);
+  font: 400 0.75rem var(--font-ui);
+  letter-spacing: 0;
+}
+
+.queue li {
+  display: grid;
+  grid-template-columns: 16px 44px minmax(0, 1fr) 44px 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 2px solid transparent;
+  border-radius: var(--radius-s);
+}
+
+.queue li:hover {
+  background: var(--fill);
+}
+
+.queue li.is-over {
+  border-top-color: var(--accent);
+}
+
+.queue li.is-past {
+  opacity: 0.6;
+}
+
+.queue li.is-current {
+  background: var(--fill-strong);
+}
+
+.grip {
+  color: var(--text-3);
+  cursor: grab;
+}
+
+.queue-art {
+  overflow: hidden;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.queue-title {
+  display: grid;
+  min-width: 0;
+  text-align: left;
+}
+
+.queue-title span,
+.queue-title small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue-title span {
+  font-weight: 600;
+}
+
+.queue-title small {
+  color: var(--text-2);
+}
+
+@media (max-width: 859px) {
+  .now {
+    overflow-y: auto;
+  }
+
+  .now-layout {
+    display: block;
+    height: auto;
+  }
+
+  .now-stage {
+    justify-content: flex-start;
+    min-height: 100dvh;
+    overflow: visible;
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+
+  .now-art {
+    width: min(100%, 420px, 46dvh);
+    margin-block: auto;
+    touch-action: none;
+  }
+
+  .queue {
+    overflow: visible;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    padding-inline: 14px;
+  }
+}
